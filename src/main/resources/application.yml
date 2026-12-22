@@ -18,4 +18,6 @@ spring:
       dialect: org.hibernate.dialect.MySQLDialect
 
 server:
+  servlet:
+    context-path: /api
   port: ${APP_SERVER}
