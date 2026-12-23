@@ -26,9 +26,24 @@ public class UserService {
     }
 
     @Transactional
-    public void updatePassword(Long id, String password) {
+    public void updatePassword(Long id, String actualPassword, String newPassword, String passwordConfirm) {
         User user = searchById(id);
-        user.setPassword(password);
+
+        if (!user.getPassword().equals(actualPassword)){
+            throw new RuntimeException("Actual password does not match");
+        }
+
+        if (!newPassword.equals(passwordConfirm)){
+            throw new RuntimeException("New password does not match with password confirm.");
+        }
+
+        if (actualPassword.equals(newPassword)) {
+            throw new RuntimeException("New password must be different from actual password.");
+        }
+
+        user.setPassword(newPassword);
+
+        userRepository.save(user);
     }
 
     @Transactional(readOnly = true)
