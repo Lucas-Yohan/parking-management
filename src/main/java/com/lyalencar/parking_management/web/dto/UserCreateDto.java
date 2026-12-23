@@ -1,5 +1,8 @@
 package com.lyalencar.parking_management.web.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 @Getter @Setter
@@ -7,6 +10,11 @@ import lombok.*;
 @NoArgsConstructor
 @ToString
 public class UserCreateDto {
+
+    @Email(regexp = "^[a-z0-9.]+@[a-z0-9]+\\.[a-z]{2,}$", message = "Wrong e-mail format")
+    @NotBlank
     private String username;
+    @NotBlank
+    @Size(min = 6, max = 6)
     private String password;
 }

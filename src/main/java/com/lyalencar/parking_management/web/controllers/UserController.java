@@ -6,6 +6,7 @@ import com.lyalencar.parking_management.web.dto.UserCreateDto;
 import com.lyalencar.parking_management.web.dto.UserPasswordDto;
 import com.lyalencar.parking_management.web.dto.UserResponseDto;
 import com.lyalencar.parking_management.web.dto.mapper.UserMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<UserResponseDto> create(@RequestBody UserCreateDto createDto){
+    public ResponseEntity<UserResponseDto> create(@Valid @RequestBody UserCreateDto createDto){
         User newUser = userService.save(UserMapper.toUsuario(createDto));
         return ResponseEntity.status(HttpStatus.CREATED).body(UserMapper.toDto(newUser));
     }
@@ -33,7 +34,7 @@ public class UserController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<Void> update(@PathVariable Long id, @RequestBody UserPasswordDto dto){
+    public ResponseEntity<Void> update(@PathVariable Long id, @Valid @RequestBody UserPasswordDto dto){
         userService.updatePassword(id, dto.getActualPassword(), dto.getNewPassword(), dto.getPasswordConfirm());
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
