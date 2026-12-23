@@ -17,7 +17,7 @@ public class UserMapper {
 
     public static UserResponseDto toDto(User user){
         String role =   user.getRole().name().substring("ROLE_".length());
-        PropertyMap<User, UserResponseDto> props = new PropertyMap<User, UserResponseDto>() {
+        PropertyMap<User, UserResponseDto> props = new PropertyMap<>() {
             @Override
             protected void configure() {
                 map().setRole(role);
