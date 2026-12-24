@@ -17,6 +17,19 @@ spring:
         format_sql: true
       dialect: org.hibernate.dialect.MySQLDialect
 
+springdoc:
+  api-docs:
+    path: /docs-park.html
+    enabled: true
+  swagger-ui:
+    path: /docs-park
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+    try-it-out-enabled: true
+    display-request-duration: true
+  packages-to-scan: com.lyalencar.parking_management.web.controllers
+
 server:
   servlet:
     context-path: /api
