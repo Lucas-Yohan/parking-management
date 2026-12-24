@@ -2,6 +2,7 @@ package com.lyalencar.parking_management.services;
 
 import com.lyalencar.parking_management.entities.User;
 import com.lyalencar.parking_management.exceptions.EntityNotFoundException;
+import com.lyalencar.parking_management.exceptions.PasswordInvalidException;
 import com.lyalencar.parking_management.exceptions.UsernameUniqueViolationException;
 import com.lyalencar.parking_management.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -37,15 +38,15 @@ public class UserService {
         User user = searchById(id);
 
         if (!user.getPassword().equals(actualPassword)){
-            throw new RuntimeException("Actual password does not match");
+            throw new PasswordInvalidException("Actual password does not match.");
         }
 
         if (!newPassword.equals(passwordConfirm)){
-            throw new RuntimeException("New password does not match with password confirm.");
+            throw new PasswordInvalidException("New password does not match with password confirm.");
         }
 
         if (actualPassword.equals(newPassword)) {
-            throw new RuntimeException("New password must be different from actual password.");
+            throw new PasswordInvalidException("New password must be different from actual password.");
         }
 
         user.setPassword(newPassword);
