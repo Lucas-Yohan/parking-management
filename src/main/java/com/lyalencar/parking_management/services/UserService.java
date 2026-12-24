@@ -1,8 +1,11 @@
 package com.lyalencar.parking_management.services;
 
 import com.lyalencar.parking_management.entities.User;
+import com.lyalencar.parking_management.exceptions.EntityNotFoundException;
+import com.lyalencar.parking_management.exceptions.UsernameUniqueViolationException;
 import com.lyalencar.parking_management.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,13 +19,17 @@ public class UserService {
 
     @Transactional
     public User save(User user) {
-        return userRepository.save(user);
+        try {
+            return userRepository.save(user);
+        }catch (DataIntegrityViolationException ex){
+            throw new UsernameUniqueViolationException(String.format("Username %s already registered", user.getUsername()));
+        }
     }
 
     @Transactional(readOnly = true)
     public User searchById(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found."));
+                .orElseThrow(() -> new EntityNotFoundException("User not found."));
     }
 
     @Transactional
